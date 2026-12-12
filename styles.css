@@ -10,7 +10,7 @@
     @media(max-width:760px){.topic-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:480px){.topic-cards{grid-template-columns:minmax(0,1fr)}}
     @media print{.section-return,.back-top{display:none}.topic-card{break-inside:avoid}.topic-cards{grid-template-columns:repeat(2,1fr)}}
-    .education-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.5rem;align-items:start}.education-layout h4{font-size:1.1rem;margin:0 0 .75rem}.education-layout img{display:block;width:100%;height:auto;border-radius:0}.resume-status{margin-top:1.5rem}.education-layout p{margin-bottom:1rem}@media(max-width:760px){.education-layout{grid-template-columns:minmax(0,1fr)}.education-layout img{max-width:32rem}}
+    .education-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.5rem;align-items:start}.education-layout h4{font-size:1.1rem;margin:0 0 .75rem}.education-layout img{display:block;width:100%;height:auto;border-radius:0}.education-layout p{margin-bottom:1rem}@media(max-width:760px){.education-layout{grid-template-columns:minmax(0,1fr)}.education-layout img{max-width:32rem}}
     .about-portrait{display:block;width:100%;max-width:18rem;height:auto;border-radius:0;margin-top:1.5rem}
   
 /* Shared page navigation and the single return control. */
@@ -39,13 +39,28 @@ html{scroll-padding-top:var(--header-offset,13rem);scroll-behavior:smooth}.site-
 
 /* Navy boxes on a light-blue pinned header; a lighter navy identifies this page. */
 .site-header{background:var(--blue)}
-.page-tabs a{background:#294e68;color:#fff;border:2px solid #132b49;font-weight:400}
-.page-tabs a.is-current-page{background:#294e68;color:#fff;font-weight:400}
+.page-tabs a{background:#426b88;color:#fff;border:2px solid #132b49;font-weight:400}
+.page-tabs a.is-current-page{background:#365e7c;color:#fff;font-weight:400}
 .page-tabs a:hover,.page-tabs a.is-current-page:hover{background:#365e7c;color:#fff}
 .page-tabs a[aria-current="location"]{background:#132b49;color:#fff;font-weight:700;border-color:#132b49;box-shadow:inset 0 0 0 2px #fff}
 .page-tabs a:focus-visible{outline:3px solid #132b49;outline-offset:3px}
 
 
-.cv-introduction{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2rem;align-items:start}.cv-introduction .graduation-photo{margin:0;max-width:none}.cv-document{margin-top:2rem}.cv-introduction>*{min-width:0}@media(max-width:760px){.cv-introduction{grid-template-columns:minmax(0,1fr)}}
+
 
 .calendar-heading{margin-top:2rem}
+
+.philosophy-statement{max-width:52rem;margin-block:2rem 3rem}.philosophy-statement-part{margin-bottom:2rem}.philosophy-statement-part p{line-height:1.8}.philosophy-byline{color:var(--muted);font-size:.95rem}.hero-note h2{font-size:1.4rem;margin-top:1rem}.hero-note p{font-size:1.05rem}
+
+.video-class-intro{max-width:52rem;margin-bottom:2rem}
+
+/* Three page titles reveal section links only when a menu is opened. */
+.page-navigation{position:relative;padding-bottom:.75rem}.page-navigation .page-menu-list{display:flex;flex-wrap:wrap;gap:.65rem;list-style:none;margin:0;padding:0}.page-dropdown{position:relative}.page-menu-button{font:inherit;font-size:.95rem;min-height:46px;padding:.55rem 1rem;border:2px solid #132b49;border-radius:0;background:#426b88;color:white;cursor:pointer}.page-menu-button.is-current-page{background:#365e7c;font-weight:700;box-shadow:inset 0 0 0 2px white}.page-menu-button:hover,.page-menu-button[aria-expanded="true"]{background:#132b49}.page-menu-button:focus-visible{outline:3px solid #132b49;outline-offset:3px}.page-navigation .section-menu{position:absolute;top:100%;left:0;z-index:30;display:block;width:max-content;min-width:100%;max-width:calc(100vw - 2.5rem);max-height:60vh;overflow-y:auto;margin:0;padding:.4rem;list-style:none;border:2px solid #132b49;background:#eef4f7;box-shadow:0 .25rem .5rem #132b4920}.section-menu[hidden]{display:none!important}.section-menu li{margin:0}.section-menu a{display:flex;padding:.55rem .8rem;min-height:44px;color:#16191c;background:#eef4f7;text-decoration:none;border:2px solid transparent;white-space:normal}.section-menu a:hover,.section-menu a.is-current-page{background:#c5d7e2}.section-menu a[aria-current="location"]{background:#132b49;color:white;font-weight:700;border-color:white;outline:1px solid #132b49;outline-offset:-1px}.section-menu a:focus-visible{outline:3px solid #294e68;outline-offset:-3px}.page-dropdown:last-child .section-menu{left:auto;right:0}
+@media(max-width:760px){.page-dropdown{position:static}.page-navigation .section-menu,.page-dropdown:last-child .section-menu{left:0;right:0;width:100%;max-width:none}.page-menu-button{font-size:.9rem;padding:.5rem .7rem}.page-navigation .page-menu-list{gap:.5rem}}
+@media print{.page-navigation{display:none}}
+
+/* Consistent site footer, below the complete content of every page. */
+.site-footer{background:#294e68;color:#fff;padding-block:2.5rem 1.25rem}.footer-grid{display:grid;grid-template-columns:1fr 1.2fr 1.2fr 1.35fr;gap:2rem;align-items:start}.site-footer h2{font:600 1.05rem/1.4 'Segoe UI',Arial,sans-serif;letter-spacing:normal;margin:0 0 .8rem;color:#fff}.site-footer ul{list-style:none;margin:0;padding:0}.site-footer li{margin:0}.site-footer a{color:#fff;display:inline-block;padding-block:.4rem;min-height:44px;font-size:.95rem;text-decoration:underline;text-underline-offset:.2em}.site-footer a:hover{text-decoration-thickness:2px}.site-footer a:focus-visible{outline:3px solid #fff;outline-offset:3px}.site-footer p{margin:0;font-size:.95rem;color:#fff}.footer-contact{border-left:1px solid #aec5d5;padding-left:2rem}.footer-contact>a{overflow-wrap:anywhere}.footer-bottom{margin-top:2rem;padding-top:1rem;border-top:1px solid #aec5d5}.footer-bottom p{font-size:.8rem}
+@media(max-width:900px){.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}.footer-contact{padding-left:0;border-left:0}}
+@media(max-width:480px){.footer-grid{grid-template-columns:minmax(0,1fr)}.footer-contact{padding-top:1rem;border-top:1px solid #aec5d5}}
+@media print{.site-footer{background:#fff;color:#16191c}.site-footer h2,.site-footer p,.site-footer a{color:#16191c}.footer-grid{grid-template-columns:repeat(2,1fr)}}

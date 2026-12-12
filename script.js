@@ -6,7 +6,7 @@ function updateHeaderOffset() {
 updateHeaderOffset();
 if ('ResizeObserver' in window) new ResizeObserver(updateHeaderOffset).observe(header);
 window.addEventListener('resize', updateHeaderOffset);
-const sectionLinks = [...document.querySelectorAll('.page-tabs a')];
+const sectionLinks = [...document.querySelectorAll('.page-navigation .section-menu a')];
 const localLinks = sectionLinks.filter(link => link.getAttribute('href').startsWith('#'));
 sectionLinks.forEach(link => link.classList.toggle('is-current-page', localLinks.includes(link)));
 function setActiveSection(active) {
@@ -79,4 +79,55 @@ document.querySelectorAll('.video-fullscreen').forEach(button => {
       status.textContent = 'Use the fullscreen control in the video player to expand the video.';
     }
   });
+});
+
+// Page menus support hover, click/tap, keyboard activation and Escape.
+const pageDropdowns = [...document.querySelectorAll('.page-dropdown')];
+function closePageMenu(group, restoreFocus = false) {
+  const button = group.querySelector('button');
+  button.setAttribute('aria-expanded', 'false');
+  group.querySelector('.section-menu').hidden = true;
+  if (restoreFocus) button.focus({preventScroll: true});
+}
+function openPageMenu(group) {
+  pageDropdowns.forEach(other => { if (other !== group) closePageMenu(other); });
+  group.querySelector('button').setAttribute('aria-expanded', 'true');
+  group.querySelector('.section-menu').hidden = false;
+}
+pageDropdowns.forEach(group => {
+  const button = group.querySelector('button');
+  group.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') openPageMenu(group);
+  });
+  group.addEventListener('pointerleave', () => {
+    if (!group.contains(document.activeElement)) closePageMenu(group);
+  });
+  button.addEventListener('click', () => {
+    if (button.getAttribute('aria-expanded') === 'true') closePageMenu(group);
+    else openPageMenu(group);
+  });
+  button.addEventListener('keydown', event => {
+    if (event.key === 'ArrowDown') {
+      event.preventDefault(); openPageMenu(group); group.querySelector('a').focus();
+    }
+  });
+  group.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { event.preventDefault(); closePageMenu(group, true); }
+  });
+  group.addEventListener('focusout', event => {
+    if (!group.contains(event.relatedTarget)) closePageMenu(group);
+  });
+  group.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    closePageMenu(group);
+    if (link.getAttribute('href').startsWith('#')) {
+      const target = document.getElementById(link.hash.slice(1));
+      if (target) {
+        target.setAttribute('tabindex', '-1');
+        requestAnimationFrame(() => target.focus({preventScroll: true}));
+      }
+    }
+  }));
+});
+document.addEventListener('click', event => {
+  pageDropdowns.forEach(group => { if (!group.contains(event.target)) closePageMenu(group); });
 });
