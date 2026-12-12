@@ -64,3 +64,5 @@ html{scroll-padding-top:var(--header-offset,13rem);scroll-behavior:smooth}.site-
 @media(max-width:900px){.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}.footer-contact{padding-left:0;border-left:0}}
 @media(max-width:480px){.footer-grid{grid-template-columns:minmax(0,1fr)}.footer-contact{padding-top:1rem;border-top:1px solid #aec5d5}}
 @media print{.site-footer{background:#fff;color:#16191c}.site-footer h2,.site-footer p,.site-footer a{color:#16191c}.footer-grid{grid-template-columns:repeat(2,1fr)}}
+
+.journey-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2rem;align-items:start}.journey-grid .graduation-photo{margin-top:0;max-width:none}.journey-grid>*{min-width:0}.brand{font-size:1.85rem}@media(max-width:760px){.journey-grid{grid-template-columns:minmax(0,1fr)}.brand{font-size:1.5rem}}

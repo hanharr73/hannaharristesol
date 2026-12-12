@@ -29,3 +29,7 @@ All three pages share a dark-blue footer with white text: three short link lists
 Teaching philosophy PDF update: the two viewing/download buttons now reference only pages 2–3 of the supplied statement, excluding the title page. The on-page philosophy text and topic cards remain available. The embedded philosophy preview and its unused reader assets were removed. The original source PDF in Downloads is unchanged.
 
 The two-paragraph About Me introduction and portrait now appear on contact.html, immediately before Contact. The third page is titled About & Contact; its dropdown contains About Me followed by Contact. Home contains the welcome and teaching philosophy. Footer About Me links were updated to the third page.
+
+Latest correction: About Me and its portrait are back on index.html before Teaching Philosophy. The third page is Contact only. Menus and footer links point to the restored home-page section.
+
+The third page is now My Teaching Journey, with Education & Growth (snow photo), Teaching Experience, Looking Ahead, and Contact. Future plans are a novice adult reading class, an internship developing online reading materials, and an evening community class starting January 2027. The reading class and internship have no stated start date. About Me remains on the first page. Hanna Harris in the pinned header is modestly larger on desktop and mobile.
